@@ -39,6 +39,9 @@ body { display: flex; flex-direction: column; background: var(--pale); }
 .controls input { flex: 1; min-width: 0; accent-color: var(--purple); }
 .controls button:disabled, .controls input:disabled { opacity: .4; cursor: default; }
 
+/* room for the penguin */
+.docked .controls { padding-left: clamp(70px, 14vw, 104px); padding-bottom: 28px; }
+
 /* short windows */
 @media (max-height: 420px) {
   #lock { padding: 6px; }

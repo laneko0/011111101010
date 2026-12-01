@@ -89,4 +89,8 @@ footer { height: 150px; }
   #compile { padding: 9px 12px; font-size: 13px; white-space: nowrap; }
   #loader { left: 10px; bottom: 58px; }
 }
+/* room for the penguin */
+.docked #dock { bottom: 34px; }
+.docked #loader { bottom: 140px; }
+
 @media (prefers-reduced-motion: reduce) { .glitch i, #fx canvas { animation: none; } #loader i::after { animation: none; content: "..."; } }

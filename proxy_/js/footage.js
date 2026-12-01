@@ -71,6 +71,11 @@ function startGlitch() {
 }
 
 videos[0].classList.add('on');
+// room for the penguin
+addEventListener('message', e => {
+  if (e.data === 'docked' || e.data === 'undocked') document.body.classList.toggle('docked', e.data === 'docked');
+});
+
 addEventListener('message', e => {
   if (e.data === 'pause') [current(), glitch].forEach(v => v.pause());
   if (e.data === 'mute' || e.data === 'unmute') [...videos, glitch].forEach(v => (v.muted = e.data === 'mute'));

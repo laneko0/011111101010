@@ -1397,10 +1397,6 @@ body {
     width: var(--cw) !important;
     height: calc(var(--cw) * 0.9857) !important;
   }
-  /* room for the penguin */
-  .win:not(#cam, #case) {
-    padding-bottom: calc(127 * var(--p));
-  }
   .win .pin,
   #session-ex,
   #cloud-ex,
@@ -1478,6 +1474,10 @@ body {
   .contacts button span,
   .clues #clue-bar {
     display: none;
+  }
+  #chat .send,
+  #chat .choices {
+    padding: 8px 8px 26px 28px;
   }
 }
 

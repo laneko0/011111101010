@@ -30,10 +30,31 @@
   addEventListener('scroll', () => place(document.elementFromPoint(x, y)), { passive: true });
 
   // pinning
+  const pin = clue => {
+    if (clue.classList.toggle('pinned')) parent.postMessage('pin:' + clue.dataset.clue, '*');
+  };
   addEventListener('click', e => {
     const clue = e.target.closest('[data-clue]');
     if (!clue) return;
-    if (clue.classList.toggle('pinned')) parent.postMessage('pin:' + clue.dataset.clue, '*');
+    pin(clue);
     place(e.target);
   });
+
+  // finger taps
+  const SLOP = 12;
+  let tap = null;
+  addEventListener('touchstart', e => {
+    const clue = e.touches.length === 1 && e.target.closest('[data-clue]'), at = e.changedTouches[0];
+    tap = clue ? { clue, x: at.clientX, y: at.clientY } : null;
+  }, { passive: true });
+  addEventListener('touchend', e => {
+    if (!tap) return;
+    const at = e.changedTouches[0];
+    if (Math.hypot(at.clientX - tap.x, at.clientY - tap.y) < SLOP) {
+      e.preventDefault();
+      pin(tap.clue);
+    }
+    tap = null;
+  }, { passive: false });
+  addEventListener('touchcancel', () => (tap = null));
 })();

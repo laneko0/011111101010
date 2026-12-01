@@ -661,6 +661,19 @@ muteButton.addEventListener("click", () => {
   shareSound();
 });
 
+// pages under the penguin
+function shareDock() {
+  for (const frame of [filmFrame, shopFrame])
+    frame.contentWindow?.postMessage(
+      small.matches ? "docked" : "undocked",
+      "*",
+    );
+}
+filmFrame.addEventListener("load", shareDock);
+shopFrame.addEventListener("load", shareDock);
+small.addEventListener("change", shareDock);
+shareDock();
+
 // window icons
 const icons = [...document.querySelectorAll("#icons [data-open]")],
   windowOf = (icon) => document.getElementById(icon.dataset.open);

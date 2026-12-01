@@ -121,6 +121,11 @@ const loader = document.getElementById('loader');
 const onScroll = () => { if (scrollY > 160) loader.classList.add('show'); };
 addEventListener('scroll', onScroll, { passive: true });
 
+// room for the penguin
+addEventListener('message', e => {
+  if (e.data === 'docked' || e.data === 'undocked') document.body.classList.toggle('docked', e.data === 'docked');
+});
+
 // compile button
 const btn = document.getElementById('compile');
 if (parent !== window) {
@@ -137,7 +142,7 @@ function openReceipts() {
   let o = document.getElementById('rover');
   if (!o) {
     o = document.createElement('div'); o.id = 'rover';
-    o.innerHTML = '<iframe src="receipts.html?v=43" title="Receipts"></iframe>';
+    o.innerHTML = '<iframe src="receipts.html?v=44" title="Receipts"></iframe>';
     document.body.append(o);
   }
   o.hidden = false;

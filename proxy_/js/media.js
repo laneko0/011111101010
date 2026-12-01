@@ -160,6 +160,33 @@ function progress() {
   }
 }
 
+// finger taps
+let tap = null;
+addEventListener(
+  "touchstart",
+  (e) => {
+    const el =
+        e.touches.length === 1 && e.target.closest(".pic, .thumb, .idx, .ttl"),
+      at = e.changedTouches[0];
+    tap = el ? { el, x: at.clientX, y: at.clientY } : null;
+  },
+  { passive: true }
+);
+addEventListener(
+  "touchend",
+  (e) => {
+    if (!tap) return;
+    const at = e.changedTouches[0];
+    if (Math.hypot(at.clientX - tap.x, at.clientY - tap.y) < SLOP) {
+      e.preventDefault();
+      tap.el.onclick();
+    }
+    tap = null;
+  },
+  { passive: false }
+);
+addEventListener("touchcancel", () => (tap = null));
+
 // sizing
 let vw, vh, P, H, W;
 const size = () => {
