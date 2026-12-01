@@ -1290,6 +1290,7 @@ body {
     :root {
       --space: calc(100dvh - var(--bar) - var(--dock));
       --ty: calc(100dvh - 4px - 84 * var(--p));
+      --m: min(100vw / 375, 100dvh / 760);
     }
   }
   .page {

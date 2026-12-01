@@ -205,7 +205,7 @@ for (const id of ["cam", "case"])
     .addEventListener("click", () =>
       document.getElementById(id).classList.add("full"),
     );
-// each of the three icons sits level with one stat
+// three icons, evenly spaced beside the stats
 const upright = matchMedia("(max-aspect-ratio: 1/1)"),
   iconRow = document.getElementById("icons"),
   rowIcons = [...iconRow.children],
@@ -223,11 +223,11 @@ function moveIcons() {
   placeIcons();
 }
 function placeIcons() {
-  const stats = document.querySelectorAll(".page .stat");
+  const [first, , last] = document.querySelectorAll(".page .stat"),
+    top = first.getBoundingClientRect().top,
+    step = (last.getBoundingClientRect().top - top) / 2;
   sideIcons.forEach((icon, k) => {
-    icon.style.top = upright.matches
-      ? stats[k].getBoundingClientRect().top + "px"
-      : "";
+    icon.style.top = upright.matches ? top + k * step + "px" : "";
   });
 }
 new ResizeObserver(placeIcons).observe(

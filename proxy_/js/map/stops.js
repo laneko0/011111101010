@@ -5,7 +5,7 @@ const STOPS = [
   { kind: 'move', hours: 2.4, name: 'JFK Airport', address: 'Terminal 4, Queens, New York', coords: '40.644 N 73.782 W', date: 'Nov 17', time: '08:34 EST', stay: '2 h 26 min', note: 'Boarded the 11:00 flight to Tokyo.' },
   { kind: 'move', hours: 14, name: 'New York → Tokyo', address: 'JFK → HND', coords: '69.660 N 153.600 W', date: 'Nov 17', time: '11:00 EST', stay: '14 h 05 min', note: 'In flight, about 10,900 km.' },
   { kind: 'move', hours: 2, name: 'Haneda Airport', address: 'Terminal 3, Ota-ku, Tokyo', coords: '35.545 N 139.768 E', date: 'Nov 18', time: '15:05 JST', stay: '2 h 07 min', note: 'Train to Shibuya.' },
-  { kind: 'stay', hours: 24.6, name: 'Capsule hotel', address: 'Dogenzaka, Shibuya-ku, Tokyo', coords: '35.657 N 139.697 E', date: 'Nov 18', time: '17:12 JST', stay: '24 h 38 min', note: 'Left at 17:50 the next day.' },
+  { kind: 'stay', hours: 24.6, name: 'プラザホテル (Plaza Hotel)', address: 'Dogenzaka, Shibuya-ku, Tokyo', coords: '35.657 N 139.697 E', date: 'Nov 18', time: '17:12 JST', stay: '24 h 38 min', note: 'Left at 17:50 the next day.' },
   { kind: 'now', hours: 46.8, name: 'GLOW SEA live house', address: 'B1F, 99-9 Maruyama-cho, Shibuya-ku, Tokyo', coords: '35.656 N 139.693 E', date: 'Nov 19', time: '18:12 JST', stay: '46 h 48 min', note: 'The phone has not moved since.', clue: 'livehouse' },
 ];
 
