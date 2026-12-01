@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Confidential Session — Last Seen Online</title>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/silver.css" />
+    <link rel="stylesheet" href="css/ai-session.css">
+    <script src="js/guard.js"></script>
+  </head>
+  <body>
+    <!-- top strip -->
+    <div class="strip">
+      <b>Highly confidential</b>
+      <span
+        >Halcyon AI internal · where every message of session 7f3a goes</span
+      >
+      <button type="button" id="replay">Replay</button>
+    </div>
+
+    <main>
+      <div class="col" id="left"></div>
+
+      <!-- chat window -->
+      <section class="win chatbox" id="chatbox">
+        <header>
+          <span>halcyon workspace — a. whitlock</span><em>Nov 09, 2026</em>
+        </header>
+        <div class="promise">Private session · only you can see this</div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <form id="send">
+          <input
+            placeholder="Write a message..."
+            aria-label="Message"
+            autocomplete="off"
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <div class="col" id="right"></div>
+    </main>
+
+    <svg id="wire" aria-hidden="true"><path /></svg>
+
+    <script src="js/ai-session.js?v=2"></script>
+  </body>
+</html>

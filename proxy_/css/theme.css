@@ -1,0 +1,28 @@
+/* fonts */
+@import url("https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;700&family=Krona+One&family=Pixelify+Sans:wght@500;700&family=Share+Tech+Mono&family=VT323&display=swap");
+
+:root {
+  /* type */
+  --mono: "Share Tech Mono", ui-monospace, Consolas, monospace;
+  --pix: "Pixelify Sans", ui-monospace, monospace;
+  --type: "Azeret Mono", var(--mono);
+  --vt: "VT323", ui-monospace, monospace;
+  --title: "Krona One", sans-serif;
+
+  /* brand colours */
+  --purple: #7f86e8;
+  --green: #5dff7a;
+  --royal: #2f6bff;
+  --pink: #fb5c88;
+  --bubblegum: #ff6ad5;
+  --indigo: #7a6bff;
+  --cyan: #35d0ff;
+  --lime: #b8f03a;
+
+  /* window colours */
+  --blue: #2f6fd6;
+  --deep: #16337a;
+  --line: #8fb0e0;
+  --pale: #eef5fd;
+  --hud: var(--green);
+}

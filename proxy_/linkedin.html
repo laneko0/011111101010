@@ -3,178 +3,180 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>[Full Name] — Profile (placeholder)</title>
-  <script>if (self !== top) document.documentElement.classList.add('embedded');</script>
-  <link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --card: #fff; --line: #b4cdee; --ink: #2a3f66; --soft: #5f7aa3;
-      --blue: #4a8fe6; --blue-dark: #3a78cc;
-    }
-    body {
-      background: radial-gradient(70% 30% at 45% 0, #fff, transparent), linear-gradient(#dcebfb, #b9d6f5 70%, #cfe3f8) fixed; color: var(--ink);
-      font: 14px/1.45 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-    a { color: var(--blue); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .case-bar {
-      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      padding: 6px 16px; background: #bcd7f3; color: #2f5ea8;
-      font: 11px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; letter-spacing: .04em;
-    }
-    .embedded .case-bar { display: none; }
-
-    .topnav {
-      position: sticky; top: 0; z-index: 5;
-      background: var(--card); border-bottom: 1px solid var(--line);
-    }
-    .topnav .in {
-      max-width: 1128px; margin: 0 auto; padding: 8px 16px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .logo { flex: none; width: 34px; height: 34px; display: block; }
-    .mark, .dot { color: #1f4278; }
-    .topnav input {
-      flex: 0 1 280px; min-width: 0; height: 34px; padding: 0 12px;
-      border: 1px solid var(--line); border-radius: 0; background: #f2f8ff; font: inherit;
-    }
-
-    .wrap {
-      max-width: 1128px; margin: 0 auto; padding: 22px 16px 60px;
-      display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 22px; align-items: start;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 0; box-shadow: inset 0 0 0 1px #fff;
-      padding: 22px 24px; margin-bottom: 10px; overflow: hidden;
-    }
-    .card > h2 { margin-bottom: 12px; font: 700 12px/1.4 "Share Tech Mono", ui-monospace, Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--blue-dark); }
-    .card > h2 small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); }
-    .soft { color: var(--soft); }
-    .small { font-size: 12.5px; }
-
-    /* hero */
-    .hero { padding: 0; }
-    .banner { display: block; width: 100%; height: clamp(110px, 17vw, 196px); background: linear-gradient(#d6e8fa, #9fc6f1); }
-    .hero .info { position: relative; display: flow-root; padding: 0 24px 22px; }
-    .avatar {
-      width: clamp(96px, 14vw, 152px); aspect-ratio: 1; margin-top: calc(clamp(96px, 14vw, 152px) * -.68);
-      border-radius: 0; border: 4px solid #fff; background: #cfe0f5; outline: 1px solid var(--line); object-fit: cover; display: block;
-    }
-    .hero h1 { font-family: "Krona One", sans-serif; font-size: 19px; font-weight: 400; margin-top: 10px; line-height: 1.2; }
-    .hero h1 span { font-size: 14px; font-weight: 400; color: var(--soft); }
-    .headline { font-size: 16px; margin-top: 3px; max-width: 56ch; }
-    .meta { margin-top: 8px; color: var(--soft); }
-    .meta b { color: var(--blue); font-weight: 600; }
-    .seen {
-      display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 4px 10px;
-      border-radius: 0; background: #e3efff; color: var(--blue-dark); font: 12px "Share Tech Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em;
-    }
-    .seen::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid #6dff2a; background: #6dff2a; box-shadow: 0 0 6px #6dff2a; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .btn {
-      display: inline-block; padding: 6px 17px; border-radius: 0; font-weight: 600; font-size: 15px;
-      background: var(--blue); color: #fff; border: 1px solid var(--blue);
-    }
-    .btn.ghost { background: transparent; color: var(--blue); }
-    .btn.grey { background: transparent; color: var(--soft); border-color: var(--line); }
-    .btn:hover { text-decoration: none; background: var(--blue-dark); color: #fff; }
-
-    /* shared rows */
-    .mark {
-      flex: none; width: 46px; height: 46px; border-radius: 0; display: grid; place-items: center;
-      color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .02em;
-    }
-    .row { display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); }
-    .row:first-of-type { border-top: 0; padding-top: 2px; }
-    .row h3 { font-size: 15.5px; font-weight: 600; line-height: 1.3; }
-    .row p { margin-top: 2px; }
-    .row .desc { margin-top: 8px; max-width: 68ch; }
-
-    .about p + p { margin-top: 10px; }
-    .about p { max-width: 72ch; }
-
-
-
-
-    .skills li { list-style: none; padding: 11px 0; border-top: 1px solid var(--line); }
-    .skills li:first-child { border-top: 0; padding-top: 2px; }
-    .skills b { display: block; font-size: 15px; font-weight: 600; }
-
-    .dot { flex: none; width: 40px; height: 40px; border-radius: 0; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 13px; }
-
-    /* sidebar */
-    .side .card { padding: 16px 18px; }
-    .side h2 { font-size: 15.5px; margin-bottom: 8px; }
-    .person { display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
-    .person:first-of-type { border-top: 0; }
-    .person b { font-weight: 600; }
-    .person .btn { font-size: 13px; padding: 3px 12px; margin-top: 6px; }
-    .ad { text-align: center; }
-    .ad .tag { display: block; text-align: right; font-size: 11px; color: var(--soft); margin-bottom: 8px; }
-    .ad .box { margin: 10px auto 12px; width: 84px; height: 84px; border-radius: 0; background: linear-gradient(135deg, #8fbcf0, #d6e8fa); color: #2f5ea8; display: grid; place-items: center; font: italic 34px/1 Georgia, serif; }
-
-    @media (max-width: 900px) {
-      .wrap { grid-template-columns: minmax(0, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .card { padding: 18px 16px; border-radius: 0; border-left: 0; border-right: 0; }
-      .card.hero { padding: 0; }
-      .hero .info { padding: 0 16px 18px; }
-      .wrap { padding: 0 0 40px; gap: 0; }
-      .topnav input { flex: 1; }
-    }
-  </style>
+  <title>Arda Whitlock — Profile</title>
+  <script>if (self !== top) document.documentElement.classList.add('embedded');</script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/linkedin.css">
+  <script src="js/guard.js"></script>
 </head>
 <body>
-  <div class="case-bar"><span>PLACEHOLDER / public profile</span></div>
+
+  <div class="case-bar">
+    <span>CASE 07x / file: public profile, captured from cache</span>
+    <a href="desktop.html">← back to poster</a>
+  </div>
 
   <header class="topnav">
     <div class="in">
       <img class="logo" src="img/LinkedIn_icon.svg.webp" alt="LinkedIn">
       <input type="search" placeholder="Search" aria-label="Search">
+      <nav aria-label="Site">
+        <span><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg><i>Home</i></span>
+        <span><svg viewBox="0 0 24 24"><path d="M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm8.500 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20v-2c0-2.800 3.500-4.500 7-4.500s7 1.700 7 4.500v2zm16 0v-2.200c0-1.300-.500-2.400-1.500-3.300 3.200-.300 7.500 1 7.500 3.800V20z"/></svg><i>Network</i></span>
+        <span><svg viewBox="0 0 24 24"><path d="M9 4h6a2 2 0 0 1 2 2v1h4v5H3V7h4V6a2 2 0 0 1 2-2zm0 3h6V6H9zM3 14h8v2h2v-2h8v6H3z"/></svg><i>Jobs</i></span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg><i>Messages</i></span>
+      </nav>
     </div>
   </header>
 
   <div class="wrap">
     <main>
+
+      <!-- hero -->
       <section class="card hero">
-        <svg class="banner" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="200" fill="#b5d3f5"/></svg>
+        <div class="banner"></div>
         <div class="info">
-          <img class="avatar" src="img/silhouette.svg" alt="Placeholder photo">
-          <h1>Arda Whitlock, PhD <span>(he/him) · 2nd</span></h1>
-          <p class="headline">Mathematician · Member of Technical Staff at Meridian Labs</p>
-          <p class="meta">[City, Region, Country] · <b>Contact info</b></p>
-          <p class="meta"><b>[0,000] followers</b> · <b>[500+] connections</b></p>
-          <p class="seen">Last active 100 hours ago</p>
-          <div class="actions"><a class="btn" href="#">Connect</a><a class="btn ghost" href="#">Message</a><a class="btn grey" href="#">More</a></div>
+          <img class="avatar" src="img/linkedin-arda.jpg" alt="Arda Whitlock">
+          <div class="orgs">
+            <div><img class="mark sm" src="img/logo-meridian.svg" alt="">Meridian Labs</div>
+            <div><img class="mark sm" src="img/logo-harvard.jpg" alt="">Harvard University</div>
+          </div>
+          <h1>Arda Whitlock <span>· 3rd</span></h1>
+          <p class="headline">Mathematician at Meridian Labs</p>
+          <p class="meta">New York, New York, United States · <b>Contact info</b></p>
+          <p class="meta"><b>418 connections</b></p>
+          <p class="seen"><span>Last active <span id="hours">100</span> hours ago</span></p>
+          <div class="actions">
+            <a class="btn" href="#">Message</a>
+            <a class="btn ghost" href="#">Follow</a>
+            <a class="btn grey" href="#">More</a>
+          </div>
         </div>
       </section>
 
-      <section class="card about"><h2>About</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></section>
-      <section class="card"><h2>Experience</h2>
-        <div class="row"><span class="mark" style="background:#9cc3f4">••</span><div><h3>[Job title 1]</h3><p>[Organization] · [Full-time]</p><p class="soft">[Mon YYYY] – [Mon YYYY] · [City]</p><p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
-        <div class="row"><span class="mark" style="background:#9cc3f4">••</span><div><h3>[Job title 2]</h3><p>[Organization] · [Full-time]</p><p class="soft">[Mon YYYY] – [Mon YYYY] · [City]</p><p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
-        <div class="row"><span class="mark" style="background:#9cc3f4">••</span><div><h3>[Job title 3]</h3><p>[Organization] · [Full-time]</p><p class="soft">[Mon YYYY] – [Mon YYYY] · [City]</p><p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
+      <!-- about -->
+      <section class="card about">
+        <h2>About</h2>
       </section>
-      <section class="card"><h2>Education</h2>
-        <div class="row"><span class="mark" style="background:#9cc3f4">••</span><div><h3>[School 1]</h3><p>[Organization] · [Full-time]</p><p class="soft">[Mon YYYY] – [Mon YYYY] · [City]</p><p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
-        <div class="row"><span class="mark" style="background:#9cc3f4">••</span><div><h3>[School 2]</h3><p>[Organization] · [Full-time]</p><p class="soft">[Mon YYYY] – [Mon YYYY] · [City]</p><p class="desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
+
+      <!-- activity -->
+      <section class="card">
+        <div class="head">
+          <h2>Activity <small>2,914 followers</small></h2>
+          <a class="btn ghost" href="#">Follow</a>
+        </div>
+        <p class="none"><b>Arda has no recent posts</b><span class="soft">Recent posts Arda shares will be displayed here.</span></p>
+        <span class="all">Show all</span>
       </section>
-      <section class="card"><h2>Skills</h2>
-        <ul class="skills"><li><b>[Skill one]</b><span class="soft">[00] endorsements</span></li><li><b>[Skill two]</b><span class="soft">[00] endorsements</span></li><li><b>[Skill three]</b><span class="soft">[00] endorsements</span></li></ul>
+
+      <!-- experience -->
+      <section class="card">
+        <h2>Experience</h2>
+
+        <div class="row">
+          <img class="mark" src="img/logo-meridian.svg" alt="">
+          <div>
+            <h3>member of technical staff</h3>
+            <p>Meridian Labs</p>
+            <p class="soft">2025 – Present</p>
+            <p class="desc">proofs with machines. also knocked over the kessler conjecture on the side</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <img class="mark" src="img/logo-mercer.svg" alt="">
+          <div>
+            <h3>visiting scholar</h3>
+            <p>Mercer Institute of Mathematical Sciences</p>
+            <p class="soft">2024 – Present</p>
+            <p class="desc">making fluids blow up, with tomás</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <img class="mark" src="img/logo-harvard.jpg" alt="">
+          <div>
+            <h3>junior fellow in the society of fellows</h3>
+            <p>Harvard University</p>
+            <p class="soft">2021 – 2025</p>
+            <p class="desc">showed that a good share of all integers are a sum of two rational cubes
+
+decided that a) machines are about to change pure math more than anything else this decade and b) that was the most interesting thing around, so did what i could from outside, got impatient and went to meridian</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <img class="mark" src="img/logo-aldermoor.svg" alt="">
+          <div>
+            <h3>nmf</h3>
+            <p>Aldermoor University</p>
+            <p class="soft">2020 – 2021</p>
+            <p class="desc">put the fellowship off for a year (…2020…)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- education -->
+      <section class="card">
+        <h2>Education</h2>
+
+        <div class="row">
+          <img class="mark" src="img/logo-mit.svg" alt="">
+          <div>
+            <h3>Massachusetts Institute of Technology</h3>
+            <p>Doctor of Philosophy (Ph.D.), Mathematics</p>
+            <p class="soft">2015 – 2020</p>
+            <p class="desc">points on curves, mostly how few of them there are
+
+endless patience from meenal bhatt, who answered every email, even the 4 a.m. ones</p>
+          </div>
+        </div>
+
+        <div class="row">
+          <img class="mark" src="img/logo-harvard.jpg" alt="">
+          <div>
+            <h3>Harvard University</h3>
+            <p>AB, Mathematics</p>
+            <p class="soft">2010 – 2014</p>
+            <p class="desc">summa, morland prize, thesis on integral points, minor planet 25417 is named after me for some reason
+
+learned most things by being wrong in front of generous people</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- languages -->
+      <section class="card lang">
+        <h2>Languages (3)</h2>
+        <p>English</p>
+        <p>German</p>
+        <p>Japanese</p>
+      </section>
+
+      <!-- interests -->
+      <section class="card">
+        <h2>Interests</h2>
+        <div class="tabs"><span>Companies</span><span>Groups</span><span>Schools</span></div>
+        <div class="follows">
+          <div class="person"><img class="mark" src="img/logo-meridian.svg" alt=""><div><b>Meridian Labs</b><br><span class="soft small">48,210 followers</span><br><a class="btn ghost" href="#">Follow</a></div></div>
+          <div class="person"><img class="mark" src="img/logo-harvard.jpg" alt=""><div><b>Harvard University</b><br><span class="soft small">1,204,551 followers</span><br><a class="btn ghost" href="#">Follow</a></div></div>
+        </div>
+        <span class="all">Show all</span>
       </section>
     </main>
 
+    <!-- sidebar -->
     <aside class="side">
-      <section class="card"><h2>People also viewed</h2>
-        <div class="person"><span class="dot" style="background:#8ab9f0">••</span><div><b>[Full Name]</b><br><span class="soft small">[Title, organization]</span><br><a class="btn ghost" href="#">Connect</a></div></div>
-        <div class="person"><span class="dot" style="background:#79adee">••</span><div><b>[Full Name]</b><br><span class="soft small">[Title, organization]</span><br><a class="btn ghost" href="#">Connect</a></div></div>
-        <div class="person"><span class="dot" style="background:#9cc3f4">••</span><div><b>[Full Name]</b><br><span class="soft small">[Title, organization]</span><br><a class="btn ghost" href="#">Connect</a></div></div>
+      <section class="card">
+        <h2>More profiles for you</h2>
+        <div class="person"><img class="dot" src="img/avatar-brandt.jpg" alt=""><div><b>Tomás Brandt</b><br><span class="soft small">Professor of Mathematics, Mercer Institute</span><br><a class="btn ghost" href="#">Message</a></div></div>
+        <div class="person"><img class="dot" src="img/avatar-varga.jpg" alt=""><div><b>Selin Varga</b><br><span class="soft small">Research Lead at Halcyon AI · “we solved it”</span><br><a class="btn ghost" href="#">Follow</a></div></div>
+        <div class="person"><img class="dot" src="img/avatar-okafor.jpg" alt=""><div><b>June Okafor</b><br><span class="soft small">Science reporter, The Lattice Review</span><br><a class="btn ghost" href="#">Follow</a></div></div>
+        <div class="person"><img class="dot" src="img/avatar-keane.jpg" alt=""><div><b>R. Keane</b><br><span class="soft small">Trust &amp; Safety, session logs · Meridian Labs</span><br><a class="btn ghost" href="#">Message</a></div></div>
       </section>
-      <section class="card ad"><span class="tag">Promoted</span><p><b>[Ad headline]</b></p><div class="box">[ ]</div><p class="soft small">[Ad text goes here.]</p></section>
     </aside>
   </div>
+  <script src="js/pin.js"></script>
+  <script src="js/linkedin.js"></script>
 </body>
 </html>

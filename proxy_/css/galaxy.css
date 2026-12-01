@@ -1,0 +1,32 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: #c6cad6; }
+svg { position: fixed; inset: 0; width: 100%; height: 100%; animation: in 2s ease-out both; }
+
+/* rainbow spans the full width */
+#bow { bottom: auto; height: auto; aspect-ratio: 1000 / 260; pointer-events: none; }
+
+/* galaxy rings */
+#gal { translate: calc(var(--mx, 0) * -24px) calc(var(--my, 0) * -24px); transition: translate .8s ease-out; }
+.ring { transform-origin: 500px 500px; animation: spin var(--t) linear infinite; }
+@keyframes spin { to { transform: rotate(var(--turn)); } }
+@keyframes in   { from { opacity: 0; } }
+
+/* sky */
+.src { translate: calc(var(--mx, 0) * 60px) 0; transition: translate .8s ease-out; }
+.pulse { animation: pulse 6s ease-in-out infinite alternate; }
+.pillar { transform-box: fill-box; transform-origin: 50% 100%; animation: rise 9s ease-in-out infinite alternate; }
+.hring { transform-box: fill-box; transform-origin: center; animation: breathe 11s ease-in-out infinite alternate; }
+@keyframes pulse   { from { opacity: .82; } }
+@keyframes rise    { to { transform: scaleY(1.07); } }
+@keyframes breathe { to { transform: scale(1.025, 1.06); } }
+
+/* disk hover */
+.ring:has(.orb:hover) { animation-play-state: paused; }
+.orb { transform-box: fill-box; transform-origin: center; transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), translate .5s cubic-bezier(.34, 1.56, .64, 1), filter .3s; }
+.orb:hover { transform: scale(1.2); filter: saturate(1.5) brightness(1.08); }
+.orb ellipse { pointer-events: none; }
+.orb .hit { fill: transparent; pointer-events: all; cursor: pointer; }
+.ripple { pointer-events: none; transform-box: fill-box; transform-origin: center; animation: ripple .9s ease-out forwards; }
+.ripple ellipse { fill: none; stroke: #fff; stroke-width: 6px; vector-effect: non-scaling-stroke; filter: blur(3px); }
+@keyframes ripple { to { transform: scale(2.2); opacity: 0; } }
+@media (max-width: 400px) { .ripple ellipse { stroke-width: 2px; filter: none; } }

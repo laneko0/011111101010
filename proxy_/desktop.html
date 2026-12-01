@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Case Brief — Last Seen Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/silver.css" />
+    <link rel="stylesheet" href="css/desktop.css">
+    <script src="js/guard.js"></script>
+  </head>
+  <body>
+    <!-- menu bar -->
+    <header class="topbar">
+      <img src="img/menu-logo.png" alt="" /><span>File</span><span>Edit</span
+      ><span>View</span><span>Special</span>
+    </header>
+
+    <!-- poster page -->
+    <section class="page">
+      <p class="cap">Missing person: Arda Whitlock</p>
+      <p class="small a">This file presents what is known about the subject</p>
+      <p class="small b">(last online Nov 16, 2026 · New York)</p>
+      <div class="stats">
+        <p class="stat">
+          <b>32:</b> age of Arda Whitlock, a mathematician at Meridian
+          Labs in New York.
+        </p>
+        <p class="stat">
+          <b>5′10″</b> tall, with dark brown hair and brown eyes.
+        </p>
+        <p class="stat">
+          <b id="hours">100</b> hours since he was last online. Last seen
+          Nov 16, 6 p.m., leaving the lab.
+        </p>
+      </div>
+      <p class="note a">
+        Ref. 0147-A<br />Meridian Labs, member of technical staff,
+        fluids and math.
+      </p>
+      <div class="note b">
+        <span id="filler">
+        Member of technical staff, Meridian Labs, 2025 to present. Visiting
+        scholar, Mercer Institute. Junior fellow, Harvard, 2021 to 2025. PhD,
+        MIT, 2020. AB, Harvard, 2014. Languages: English, German, Japanese.
+        418 connections,
+        2,914 followers. New York, New York.
+        </span>
+        <div class="brief" id="news-brief" hidden>
+          <p>
+            <b
+              >Halcyon AI claims Navier–Stokes breakthrough; Tomás Brandt and
+              Arda Whitlock of Meridian Labs allege theft</b
+            >
+          </p>
+          <p class="gap">
+            Brandt and Whitlock accuse the company of intellectual property
+            theft. They say the key lemma in Halcyon’s proof appears in an
+            unfinished draft they never shared outside a private AI session.
+          </p>
+          <p class="gap more">
+            “The exponent has the same typo,” Brandt said. “Whitlock made it at
+            two in the morning, and nobody has seen that draft but the two of
+            us.”
+          </p>
+          <p class="gap more">
+            Halcyon denies the claim. It says thousands of AI agents worked for
+            88 hours after it heard rumors of their progress, and that it did not
+            read anyone’s private work.
+          </p>
+          <p class="gap more">
+            The Navier–Stokes problem asks whether the equations of fluid flow
+            can break down. It is one of seven Millennium Prize Problems, each
+            worth $1 million.
+          </p>
+          <p class="links">
+            <button type="button" data-open="news">Read the article</button>
+          </p>
+        </div>
+        <div class="brief" id="brief" hidden></div>
+      </div>
+      <p class="note c">
+        Sheet 1 of 1<br />Harvard junior fellow, MIT PhD, visiting
+        scholar at Mercer.
+      </p>
+      <p class="note d">Case 07x / Meridian Labs</p>
+      <p class="call">If seen, call 555-0248</p>
+    </section>
+
+    <!-- game over -->
+    <div id="over" role="alertdialog" aria-labelledby="over-title" hidden>
+      <h2 id="over-title">Game over</h2>
+      <p>That was a phishing link.<br>You got a virus and lost all your data.</p>
+      <button type="button" onclick="location.reload()">Start over</button>
+    </div>
+
+    <!-- camera window -->
+    <section class="win" id="cam" data-pinned>
+      <header>
+        <span>cam_07 — fifth ave / 42nd</span
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <div class="feed">
+        <img
+          class="street"
+          src="img/cam-street.jpg"
+          alt="Street camera footage"
+        />
+        <i class="grain"></i><i class="scan"></i><i class="vig"></i
+        ><i class="frame"></i>
+        <span class="tl">SYS DIAG: OK</span>
+        <span class="tr" id="clock">NOV 16 · 17:55:00 EST</span>
+        <span class="br">SYS DIAG: OK<br />SIGNAL: LOW LIGHT</span>
+        <i class="face"></i><i class="link"></i>
+        <div class="hud">
+          <div class="box id">
+            ID: A-W-0617
+            <figure>
+              <img src="img/front.jpg" alt="Front view" />
+              <figcaption>FRONT</figcaption>
+            </figure>
+          </div>
+          <div class="box">
+            SUBJECT: ARDA WHITLOCK<br />AGE: 32 · HEIGHT: 5′10″<br />HAIR: DARK
+            BROWN<br />EYES: BROWN<br />LAST ONLINE: NOV 16, 23:00
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- case window -->
+    <section class="win" id="case" data-pinned>
+      <header>
+        <span>Case07x</span><button class="x" aria-label="Close">×</button>
+      </header>
+      <div class="paper">
+        <p>
+          You’re a sharp detective, but your private agency is on the verge of
+          bankruptcy.
+        </p>
+        <p>
+          The office is three weeks behind on rent. The phone hasn’t rung in
+          days, and your last closed case paid in nothing but thank-yous.
+        </p>
+        <p>
+          Then a DM arrives, in reply to the little ad you posted on Reddit in a
+          moment of desperation.
+        </p>
+        <p class="gap">
+          <b>Find this missing person and save your business.</b>
+        </p>
+        <p class="gap"><b>Check the basic info</b></p>
+        <p class="links">
+          <button data-open="profile">LinkedIn profile</button
+          ><button data-open="news">Related News</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- cloud window -->
+    <section class="win" id="cloud" data-pinned>
+      <header>
+        <span id="cloud-title">media repository_sync</span
+        ><button class="ex" id="cloud-ex" aria-label="Expand" title="Expand">
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 10 10"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="0.5" y="2.5" width="7" height="7" />
+            <path d="M2.5 2.5V0.5H9.5V7.5H7.5" />
+          </svg></button
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <div class="stage">
+        <iframe class="gal" src="galaxy.html?v=13" title="Cloud"></iframe>
+        <iframe class="sel" title="Media images"></iframe>
+        <div class="repo">
+          <div class="crop">
+            <span class="count"><b>32562</b> (images)</span>
+            <i class="k1"></i><i class="k2"></i><i class="k3"></i
+            ><i class="k4"></i>
+            <span class="name">Media repository</span>
+          </div>
+          <svg
+            class="leader"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <polyline points="24,62 12,70" vector-effect="non-scaling-stroke" />
+          </svg>
+          <div class="ask">
+            <small id="ask-small">Task 01 / image selection</small>
+            <p id="ask-p">Select the images most relevant to the case.</p>
+            <button class="go" id="repo-go" type="button">Process data</button>
+            <div class="load" aria-live="polite">
+              <div class="bar"><i id="load-bar"></i></div>
+              <span id="load-n">0 / 32,562</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- shopping log window -->
+    <section class="win" id="shop" data-pinned>
+      <header>
+        <span>shopping_log — arda_w</span
+        ><button class="ex" id="shop-ex" aria-label="Expand" title="Expand">
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 10 10"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="0.5" y="2.5" width="7" height="7" />
+            <path d="M2.5 2.5V0.5H9.5V7.5H7.5" />
+          </svg></button
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <iframe src="shopping-log.html?v=45" title="Shopping log"></iframe>
+    </section>
+
+    <!-- messages window -->
+    <section class="win" id="chat" hidden>
+      <header>
+        <span>messages — inbox</span
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <div class="chat">
+        <ul class="contacts" id="contacts">
+          <li class="label">Contacts</li>
+          <li>
+            <button type="button" data-chat="intern">
+              <i>I</i><span><b>Intern K</b><small></small></span><em>1</em>
+            </button>
+          </li>
+          <li hidden>
+            <button type="button" data-chat="nairobi">
+              <i>K</i><span><b>Kenya contact</b><small></small></span
+              ><em hidden></em>
+            </button>
+          </li>
+        </ul>
+        <div class="thread">
+          <div class="who">
+            <span id="chat-who"></span>
+            <div class="clues">
+              clues <span id="clue-bar"></span> <b id="clue-n"></b>
+            </div>
+          </div>
+          <div class="msgs" id="chat-msgs" aria-live="polite"></div>
+          <div class="choices" id="chat-choices" hidden></div>
+          <form class="send" id="chat-send">
+            <input
+              placeholder="Write a message..."
+              aria-label="Message"
+              autocomplete="off"
+            />
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- profile and news windows -->
+    <section class="win" id="profile" data-src="linkedin.html?v=16" hidden>
+      <header>
+        <span>linkedin — arda whitlock</span
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <iframe title="LinkedIn profile of Arda Whitlock"></iframe>
+    </section>
+    <section class="win" id="news" data-src="news.html?v=7" hidden>
+      <header>
+        <span>news — navier–stokes dispute</span
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <iframe title="News article"></iframe>
+    </section>
+
+    <!-- ai session window -->
+    <section class="win" id="session" data-src="ai-session.html?v=12" hidden>
+      <header>
+        <span>confidential — session 7f3a</span
+        ><button class="ex" id="session-ex" aria-label="Shrink" title="Shrink">
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 10 10"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="0.5" y="2.5" width="7" height="7" />
+            <path d="M2.5 2.5V0.5H9.5V7.5H7.5" />
+          </svg></button
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <iframe title="Arda's confidential AI session"></iframe>
+    </section>
+
+    <!-- instagram window -->
+    <section class="win" id="insta" data-src="instagram.html?v=13" hidden>
+      <header>
+        <span>instagram.exe — aona</span
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <iframe title="Aona's Instagram page"></iframe>
+    </section>
+
+    <!-- film window -->
+    <section class="win" id="film" data-src="footage.html?v=19" hidden>
+      <header>
+        <span>film — glasses_1116.enc</span
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <iframe title="Smart glasses footage"></iframe>
+    </section>
+
+    <!-- map window -->
+    <section class="win" id="map" data-src="map.html?v=12" hidden>
+      <header>
+        <span>location history — arda_w</span
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <iframe title="Arda's location history map"></iframe>
+    </section>
+
+    <!-- mail window -->
+    <section class="win" id="mail" data-src="mail.html?v=71" hidden>
+      <header>
+        <span>mail — arda_w</span
+        ><button class="x" aria-label="Close">×</button>
+      </header>
+      <iframe title="Arda's email"></iframe>
+    </section>
+
+    <!-- window icons -->
+    <nav class="at icons" id="icons" aria-label="Closed windows">
+      <button type="button" data-open="mail" hidden>
+        <img src="img/icon-mail.png?v=3" alt="" />Mail
+      </button>
+      <button type="button" data-open="profile" hidden>
+        <img src="img/icon-profile.png?v=4" alt="" />LinkedIn
+      </button>
+      <button type="button" data-open="news" hidden>
+        <img src="img/icon-news.png?v=4" alt="" />News
+      </button>
+      <button type="button" data-open="session" hidden>
+        <img src="img/icon-session.png?v=4" alt="" />AI chat
+      </button>
+      <button type="button" data-open="insta" hidden>
+        <img src="img/icon-insta.png?v=4" alt="" />Instagram
+      </button>
+      <button type="button" data-open="film" hidden>
+        <img src="img/icon-film.png?v=4" alt="" />Film
+      </button>
+      <button type="button" data-open="map" hidden>
+        <img src="img/icon-map.png?v=4" alt="" />Map
+      </button>
+      <button type="button" data-open="cam" hidden>
+        <img src="img/icon-cam.png?v=4" alt="" />Camera
+      </button>
+      <button type="button" data-open="case" hidden>
+        <img src="img/icon-case.png?v=4" alt="" />Case
+      </button>
+      <button type="button" data-open="cloud" hidden>
+        <img src="img/icon-cloud.png?v=1" alt="" />Media
+      </button>
+      <button type="button" data-open="shop" hidden>
+        <img src="img/icon-shop.png?v=1" alt="" />Shop
+      </button>
+    </nav>
+
+    <!-- desktop icons and logo menu -->
+    <button class="at tux" id="tux" aria-label="Penguin">
+      <img src="img/tux.png" alt="" />
+      <i class="tape"></i>
+      <i class="tape"></i>
+    </button>
+    <button class="at mute" id="mute" type="button">Turn off sound</button>
+    <button class="at msg" id="msg" data-open="chat" aria-label="Messages">
+      <img src="img/message.png" alt="" />
+      <b id="unread">1</b>
+    </button>
+    <ul class="menu" id="menu" hidden>
+      <li class="act" id="clean">Tidy windows</li>
+      <hr />
+      <li>Alarm Clock</li>
+      <li>Calculator</li>
+      <li>Chooser</li>
+      <li>Control Panel</li>
+      <li>Key Caps</li>
+      <li>Note Pad</li>
+      <li>Puzzle</li>
+      <li>Scrapbook</li>
+    </ul>
+
+    <script src="js/windows.js"></script>
+    <script src="js/desktop.js?v=3"></script>
+    <script src="js/test.js"></script>
+  </body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mail — Last Seen Online</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/silver.css">
+  <link rel="stylesheet" href="css/mail.css">
+  <script src="js/guard.js"></script>
+</head>
+<body>
+  <!-- sign in -->
+  <form id="login">
+    <h1>mail · sign in</h1>
+    <label>Account<input id="user" type="text" autocomplete="off" spellcheck="false" required></label>
+    <label>Password<input id="pass" type="text" autocomplete="off" spellcheck="false" required></label>
+    <button type="submit">Sign in</button>
+    <button type="button" id="paste">Paste Intern K's login</button>
+    <p id="error" aria-live="polite"></p>
+  </form>
+
+  <!-- game over -->
+  <div id="over" hidden>GAME OVER<p>That was a phishing link.<br>You got a virus and lost all your data.</p><button type="button" onclick="location.reload()">Start over</button></div>
+
+  <!-- inbox -->
+  <div id="inbox" hidden>
+    <!-- top bar -->
+    <header id="top">
+      <i data-icon="menu"></i>
+      <p id="logo"><img src="img/Gmail_icon_(2026).svg.webp" alt=""><span>Gmail</span></p>
+      <p id="search"><i data-icon="search"></i><span>Search mail</span><i data-icon="tune"></i></p>
+      <i data-icon="help"></i><i data-icon="gear"></i><i data-icon="apps"></i>
+    </header>
+
+    <!-- side menu -->
+    <nav id="side">
+      <p id="compose"><i data-icon="pencil"></i><span>Compose</span></p>
+      <ul>
+        <li class="on"><i data-icon="inbox"></i><span>Inbox</span><b id="count"></b></li>
+        <li><i data-icon="star"></i><span>Starred</span></li>
+        <li><i data-icon="clock"></i><span>Snoozed</span></li>
+        <li><i data-icon="send"></i><span>Sent</span></li>
+        <li><i data-icon="draft"></i><span>Drafts</span></li>
+        <li><i data-icon="bag"></i><span>Purchases</span></li>
+        <li><i data-icon="down"></i><span>More</span></li>
+      </ul>
+      <h3>Labels <i data-icon="plus"></i></h3>
+      <ul>
+        <li><i data-icon="down"></i><span>More</span></li>
+      </ul>
+    </nav>
+
+    <main id="mailbox">
+      <p id="tools">
+        <span class="box"></span><i data-icon="down"></i>
+        <i data-icon="archive"></i><i data-icon="spam"></i><i data-icon="trash"></i>
+        <i data-icon="unread"></i><i data-icon="move"></i><i data-icon="dots"></i>
+        <small id="range"></small>
+        <i class="extra" data-icon="left"></i><i class="extra" data-icon="right"></i><i class="extra" data-icon="split"></i>
+      </p>
+
+      <!-- mail list -->
+      <section id="list">
+        <ul id="rows"></ul>
+      </section>
+
+      <!-- opened mail -->
+      <article id="reader">
+        <p id="empty">Select a mail<small id="who"></small></p>
+        <div id="open" hidden>
+          <button type="button" id="back">‹ Inbox</button>
+          <div id="sheet">
+            <header id="head"></header>
+            <div id="body"></div>
+          </div>
+          <p id="actions"><span><i data-icon="reply"></i>Reply</span><span><i data-icon="forward"></i>Forward</span><span><i data-icon="smile"></i></span></p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <!-- aona -->
+  <template id="aona">
+    <div class="letter">
+      <div lang="ja">
+        <p>アルダさんへ ♡</p>
+        <p>こんにちは、アオナです。<br>11月19日の卒業ライブに来てくれて、本当にありがとうございました！</p>
+        <p>ニューヨークから会いに来てくれたと聞いて、びっくりして、泣きそうになりました。<br>最後のステージ、ちゃんと届いていたら嬉しいです。</p>
+      </div>
+      <div lang="en" hidden>
+        <p>Dear Arda ♡</p>
+        <p>Hi, it’s Aona!<br>Thank you so, so much for coming to my farewell live on November 19!</p>
+        <p>When I heard you’d come all the way from New York just to see me, I was so surprised I nearly cried.<br>I really hope my last performance reached your heart.</p>
+      </div>
+      <div class="notice">
+        <p><b>♡ Important: lost items ♡</b></p>
+        <p>After the show, our staff found these two items. I think they belong to you:</p>
+        <ul>
+          <li>one long blue wig</li>
+          <li>one phone</li>
+        </ul>
+        <p>Both are waiting at the GLOW SEA front desk (B1F) until <b>November 26</b>. Please bring a photo ID. After that, they will go to the local police station.</p>
+      </div>
+      <div lang="ja">
+        <p>これからもアルダさんの毎日が、キラキラでいっぱいになりますように。<br>今まで応援してくれて、ありがとう。</p>
+        <p>アオナ ♡</p>
+      </div>
+      <div lang="en" hidden>
+        <p>May every one of your days from here on be full of sparkle.<br>Thank you for cheering me on all this time.</p>
+        <p>Aona ♡</p>
+      </div>
+      <figure class="lost"><span>add photo</span><img src="img/lost-items.jpg" alt="The blue wig and the phone" onerror="this.remove()"></figure>
+    </div>
+  </template>
+
+  <!-- referral -->
+  <template id="referral">
+    <div class="letter scam">
+      <p>Hi Arda,</p>
+      <p>I’m Jordan Pike and I run JP Refer, an independent referral service. ProofQuery (an AI research lab) currently has a <b>Proof Verification Expert</b> position open that lines up with your professional background. Please note: you will need to sign up or log in through the referral link first, then search for the role inside the platform to submit your application.</p>
+      <table>
+        <tr><td>Role to apply for</td><td><b>Proof Verification Expert</b></td></tr>
+        <tr><td>Platform</td><td><b>ProofQuery (AI research lab)</b></td></tr>
+        <tr><td>Arrangement</td><td><b>Remote contract / flexible hours</b></td></tr>
+        <tr><td>Referral sign-up link</td><td><a class="trap" href="#">https://experts.proofquery/invite/44138435</a></td></tr>
+      </table>
+      <p><b>Step 1: Sign up with the referral link, then search for “Proof Verification Expert”:</b><br><a class="trap" href="#">https://experts.proofquery/invite/44138435</a></p>
+      <p>How to apply (2 steps): sign up and accept consent first, then search for the role.</p>
+      <ol>
+        <li>Sign up and click Accept: open the invite link above, sign in with your Google account, and click Accept on the referral consent prompt so your referral attaches properly.</li>
+        <li>Search for the role: once inside the dashboard, search for “Proof Verification Expert” and complete the application there.</li>
+      </ol>
+      <p>Best regards,<br>Jordan Pike<br>JP Refer · jordan@mail.jp-refer.org</p>
+      <footer>Disclosure: JP Refer is an independent referral service and is not the employer. The platform may pay me a referral bonus if you join through this link. To opt out of future notifications, reply with “unsubscribe”.</footer>
+    </div>
+  </template>
+
+  <!-- lawyer ad -->
+  <template id="law">
+    <div class="firm">
+      <p class="ticker" aria-hidden="true">CASE WON · CASE WON · CASE WON · CASE WON · CASE WON</p>
+      <h3>COURT</h3>
+      <div class="split">
+        <h3>BATTLE</h3>
+        <p>AI, Copyright, and the Law</p>
+      </div>
+      <p class="over">Over Intellectual Property Rights</p>
+
+      <div class="stage">
+        <div class="desk">
+          <img src="img/law-computer.png?v=5" alt="An old Macintosh computer">
+          <div class="screen"><img src="img/law-screen-gavel.png?v=7" alt="A gavel, an AI chip and the scales of justice"></div>
+        </div>
+        <div class="case c2">
+          <article>
+            <figure><span>add photo</span><img src="img/law-case-2.jpg?v=4" alt="Lindqvist v. Parrot Nine" onerror="this.remove()"></figure>
+            <h5>Lindqvist v. Parrot Nine</h5>
+            <small><b>Won</b> voice model deleted</small>
+          </article>
+          <p>My own voice was singing songs I never wrote. Not anymore.</p>
+        </div>
+        <div class="case c3">
+          <article>
+            <figure><span>add photo</span><img src="img/law-case-1.jpg" alt="Okafor v. Scrapewell AI" onerror="this.remove()"></figure>
+            <h5>Okafor v. Scrapewell AI</h5>
+            <small><b>Won</b> $2.1M · 4,000 drawings</small>
+          </article>
+          <p>They trained on every sketch I ever posted. Now they pay for each one.</p>
+        </div>
+        <div class="case c4">
+          <article>
+            <figure><span>add photo</span><img src="img/law-case-4.jpg?v=3" alt="Dr. Ito v. Hush Quill Labs" onerror="this.remove()"></figure>
+            <h5>Dr. Ito v. Hush Quill Labs</h5>
+            <small><b>Won</b> authorship restored</small>
+          </article>
+          <p>My unpublished physics proof showed up in their product. The paper now says it is mine.</p>
+        </div>
+        <div class="case c5">
+          <article>
+            <figure><span>add photo</span><img src="img/law-case-5.jpg?v=4" alt="Night Shift Poets v. Rhymebot" onerror="this.remove()"></figure>
+            <h5>Night Shift Poets v. Rhymebot</h5>
+            <small><b>Won</b> 311 poems removed</small>
+          </article>
+          <p>Our poems came home. We read them aloud with our souls.</p>
+        </div>
+        <p class="ask">Did an AI take your work?</p>
+      </div>
+
+      <p class="lead">Pemberton &amp; Vale sue AI companies.</p>
+      <p class="cta" role="button" tabindex="0">Free consult ›</p>
+      <footer>Pemberton &amp; Vale · Authorship, training data, trade secrets. Advertisement. Past wins do not promise future ones.</footer>
+    </div>
+  </template>
+
+  <!-- hair ad -->
+  <template id="hair">
+    <div class="sprout">
+      <header>
+        <p>CrownSprout · Issue 04 · Nov 18</p>
+        <h3 class="rainbow">GROW IT BACK!</h3>
+        <p>It is not too late for your crown.</p>
+      </header>
+
+      <p class="regrow">Regrow hair in 3 to 6 months</p>
+
+      <h4>Your 90 day resprout</h4>
+      <div class="plan">
+        <ol>
+          <li><b>2 weeks</b>The scalp settles in. Sleepy follicles get breakfast.</li>
+          <li><b>4–6 weeks</b>Fewer hairs wave goodbye in the shower.</li>
+          <li><b>8–12 weeks</b>The top looks fuller. Mirrors are friends again.</li>
+        </ol>
+        <div class="photos">
+          <figure><span>add photo</span><img src="img/hair-before.png" alt="Hair before" onerror="this.remove()"><figcaption>before</figcaption></figure>
+          <figure><span>add photo</span><img src="img/hair-after.png" alt="Hair after" onerror="this.remove()"><figcaption>after</figcaption></figure>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 400 360" role="img" aria-label="Serum dropper with survey results">
+        <image href="img/hair-dropper.png" width="400" height="360"/>
+        <path d="M198,178H285L308,160M268,232H112M264,256H216L186,284"/>
+        <circle cx="198" cy="178" r="4"/><circle cx="268" cy="232" r="4"/><circle cx="264" cy="256" r="4"/>
+        <text class="percent" x="330" y="112">96%</text><text x="330" y="132">said the scalp</text><text x="330" y="147">felt calmer</text>
+        <text class="percent" x="62" y="230">91%</text><text x="62" y="250">found fewer hairs</text><text x="62" y="265">on the pillow</text>
+        <text class="percent" x="165" y="312">87%</text><text x="165" y="332">stopped wearing</text><text x="165" y="347">a hat indoors</text>
+      </svg>
+
+      <p class="price">The 90 day plan, from <b>$39 a month</b></p>
+      <p class="cta" role="button" tabindex="0">Sprout now ›</p>
+      <footer>A short online hair check is required. Numbers come from our own survey of 30 users over 30 days. Results vary. Some crowns stay shy.</footer>
+    </div>
+  </template>
+
+  <!-- flight confirmation -->
+  <template id="flight">
+    <div class="letter tk">
+      <header>
+        <p>Pacific Crane Airlines</p>
+        <h3>Booking confirmed</h3>
+        <p>Confirmation code <b>PCX7Q2</b></p>
+      </header>
+      <p>Dear A. Whitlock, your round-trip ticket has been issued. Please keep this email for check-in.</p>
+      <h4>Outbound · Tue Nov 17, 2026</h4>
+      <div class="tk-leg">
+        <span><b>JFK</b>11:00 EST<br>Terminal 4</span>
+        <em>PC 018 · 14 h 05 min</em>
+        <span><b>HND</b>15:05 JST, Nov 18<br>Terminal 3</span>
+      </div>
+      <h4>Return · Fri Nov 27, 2026</h4>
+      <div class="tk-leg">
+        <span><b>HND</b>17:00 JST<br>Terminal 3</span>
+        <em>PC 017 · 12 h 55 min</em>
+        <span><b>JFK</b>15:55 EST<br>Terminal 4</span>
+      </div>
+      <table>
+        <tr><td>Passenger</td><td>A. Whitlock</td></tr>
+        <tr><td>Seat</td><td>38A both ways</td></tr>
+        <tr><td>Class</td><td>Economy</td></tr>
+        <tr><td>Checked bag</td><td>1 × 23 kg</td></tr>
+        <tr><td>Ticket number</td><td>618-4417-029351</td></tr>
+      </table>
+      <table>
+        <tr><td>Fare</td><td>$1,452.00</td></tr>
+        <tr><td>Taxes and fees</td><td>$188.00</td></tr>
+        <tr class="tk-total"><td>Total, card ****4417</td><td>$1,640.00</td></tr>
+      </table>
+      <div class="tk-code" aria-hidden="true"></div>
+      <footer>Online check-in opens 24 hours before each departure.</footer>
+    </div>
+  </template>
+
+  <!-- nature newsletter -->
+  <template id="neon">
+    <div class="starmap-mail">
+      <img class="st-hero" src="img/meadow-hero.jpg" alt="A large tree on a green hill under clouds">
+      <img class="st-sky" src="img/starmap-sky.jpg" alt="">
+      <img class="st-shore" src="img/starmap-shore.jpg" alt="Stacked stones on an open book by the sea at sunset">
+      <div class="st-haze"></div>
+
+      <!-- opening scene -->
+      <div class="st-words st-title">
+        <h3>neo naturalist</h3>
+        <p>tokyo · issue 27</p>
+      </div>
+      <div class="st-words st-off"><h3>log off.</h3></div>
+      <div class="st-words st-up"><h3>look up.</h3></div>
+
+      <!-- letter on the sky -->
+      <div class="st-words st-letter">
+        <h4>Dear naturalist,</h4>
+        <p>The evenings are long again. This month we ask one thing: leave the machine at the door. Not on silent. At the door.</p>
+        <p>We typed this on the last computer we allow ourselves. Forgive us.</p>
+      </div>
+
+      <!-- three cords -->
+      <div class="st-words st-head-right"><h4>Three cords to cut</h4></div>
+      <ol class="st-cords">
+        <li>
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M27 9 C37 7 48 8 55 10 C60 13 58 60 56 69 C50 73 35 73 27 71 C21 68 22 14 27 9 Z M35 17 C39 16 43 17 46 17 M40 61 C44 60 44 66 40 65 C37 64 37 62 40 61"/></svg>
+          <b>the phone</b>It sleeps in the biscuit tin until you go home.
+        </li>
+        <li>
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M9 40 C10 28 31 27 34 39 C36 55 11 57 9 40 Z M47 39 C50 27 71 28 71 41 C70 56 47 54 47 39 Z M34 38 C37 33 43 33 47 38 M9 38 C6 32 4 30 1 30 M71 38 C74 31 76 29 79 30"/></svg>
+          <b>the glasses</b>Nothing that records passes the gate.
+        </li>
+        <li>
+          <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M37 12 C40 31 48 39 66 42 C48 46 41 53 38 72 C34 53 27 46 9 43 C27 39 34 31 37 12 Z M63 8 C64 15 67 18 74 19 C67 21 64 24 63 31 C61 24 58 21 51 20 C58 18 61 15 63 8 Z"/></svg>
+          <b>the model</b>No answers on tap. Wonder for a while.
+        </li>
+      </ol>
+
+      <!-- gatherings route -->
+      <div class="st-words st-head"><h4>Gatherings in tokyo</h4></div>
+      <div class="st-map">
+        <svg viewBox="0 6 348 310" role="img" aria-label="The gatherings in order: November 18 in Yanaka, November 24 in Okutama, December 1 in Shimokitazawa">
+          <polyline class="st-route" points="46,48 74,112 156,156 270,170 232,216 140,200 52,244"/>
+          <circle class="st-dot" cx="74" cy="112" r="2.6"/>
+          <circle class="st-dot" cx="156" cy="156" r="2.6"/>
+          <circle class="st-dot" cx="232" cy="216" r="2.6"/>
+          <circle class="st-dot" cx="140" cy="200" r="2.6"/>
+          <path class="st-star" d="M46.0 38.0 L48.6 44.4 L55.5 44.9 L50.2 49.4 L51.9 56.1 L46.0 52.4 L40.1 56.1 L41.8 49.4 L36.5 44.9 L43.4 44.4 Z"/>
+          <path class="st-star" d="M270.0 160.0 L272.6 166.4 L279.5 166.9 L274.2 171.4 L275.9 178.1 L270.0 174.4 L264.1 178.1 L265.8 171.4 L260.5 166.9 L267.4 166.4 Z"/>
+          <path class="st-star" d="M52.0 231.0 L55.4 239.4 L64.4 240.0 L57.4 245.8 L59.6 254.5 L52.0 249.7 L44.4 254.5 L46.6 245.8 L39.6 240.0 L48.6 239.4 Z"/>
+          <text class="st-date" x="66" y="46">nov 18 · yanaka</text>
+          <text class="st-note" x="66" y="61">camp in the deep forest, without</text>
+          <text class="st-note" x="66" y="73">digital traces or surveillance.</text>
+          <text class="st-date" x="336" y="130" text-anchor="end">nov 24 · okutama</text>
+          <text class="st-note" x="336" y="145" text-anchor="end">moss walk. paper maps only.</text>
+          <text class="st-date" x="72" y="258">dec 1 · shimokitazawa</text>
+          <text class="st-note" x="72" y="273">knitting, meditation, and reading</text>
+          <text class="st-note" x="72" y="285">with paper books and a dictionary.</text>
+        </svg>
+      </div>
+
+      <!-- quote above the sea -->
+      <div class="st-words st-quote">
+        <blockquote>“We are not offline. We are outside.”</blockquote>
+        <p>from the naturalist charter</p>
+      </div>
+    </div>
+  </template>
+
+  <script src="js/mail.js?v=3"></script>
+</body>
+</html>

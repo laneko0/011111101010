@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Footage — Last Seen Online</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/silver.css">
+  <link rel="stylesheet" href="css/footage.css">
+  <script src="js/guard.js"></script>
+</head>
+<body>
+  <!-- screen -->
+  <div class="screen" id="screen">
+    <div id="views"></div>
+    <video id="glitch" src="video/glitch.webm?v=2" loop playsinline preload="auto" hidden></video>
+    <p id="lost" hidden>SIGNAL LOST</p>
+    <p class="hud tl"><i></i>REC · GLASSES CAM<br><span id="stamp">2026-11-16 08:12:04</span></p>
+    <p class="hud tr">POV<br>BATT 62%</p>
+    <div id="lock">
+      <div class="paper">
+        <b>Encrypted footage</b>
+        <span>glasses_1116.enc · key expires in 24 h</span>
+        <div id="hex" aria-hidden="true"></div>
+        <div class="meter"><i id="meter"></i></div>
+        <button type="button" id="unlock">Decrypt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- controls -->
+  <div class="controls">
+    <button type="button" id="play" disabled>Play</button>
+    <input type="range" id="seek" min="0" max="0" step="0.1" value="0" aria-label="Seek" disabled>
+    <span id="time">00:00 / 00:00</span>
+  </div>
+
+  <script src="js/footage.js?v=2"></script>
+</body>
+</html>

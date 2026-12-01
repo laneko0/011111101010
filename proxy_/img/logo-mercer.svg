@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="#14306b"/>
+  <g fill="none" stroke="#d9b66a">
+    <circle cx="50" cy="50" r="44" stroke-width="1.6"/>
+    <circle cx="50" cy="50" r="31" stroke-width="1.6"/>
+    <circle cx="50" cy="50" r="37.5" stroke-width="5" stroke-dasharray="1.6 4.29"/>
+    <path d="M50 24 72.5 63 27.5 63Z M50 76 27.5 37 72.5 37Z" stroke-width="1.3"/>
+  </g>
+  <circle cx="50" cy="50" r="15.5" fill="#14306b" stroke="#d9b66a" stroke-width="1.6"/>
+  <text x="50" y="59" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="#fff">M</text>
+</svg>

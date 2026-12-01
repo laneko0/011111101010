@@ -1,0 +1,56 @@
+/* page */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #fff; }
+/* photo, header and arrows */
+#rcpt { position: fixed; inset: 0; max-width: 420px; margin: 0 auto; z-index: 8; overflow: hidden; container-type: size; background: #fff; --ink: var(--royal); color: var(--ink); font: 400 12px/1.4 var(--type); }
+#rart { position: absolute; inset: 0; opacity: .6; pointer-events: none; }
+#rart[data-style="dither"] { opacity: .85; }
+#rart[data-style="halftone"] { opacity: .7; }
+#rart canvas, #rart img { display: block; width: 100%; height: 100%; }
+#rart pre { margin: 0; color: var(--ink); white-space: pre; overflow: hidden; font-family: var(--type); }
+#rclose { padding: 0; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+#rclose:hover { text-decoration: underline; }
+#rcpt > header { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: clamp(8px, 3cqw, 12px) clamp(10px, 4cqw, 16px); background: #fff; white-space: nowrap; font: 400 clamp(8px, 2.9cqw, 13px)/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+#rcount { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#rclose { flex: none; }
+.nav { font: inherit; position: absolute; top: 50%; z-index: 2; width: 40px; height: 80px; margin-top: -40px; padding: 0; color: var(--ink); background: #fff; border: 0; cursor: pointer; }
+.nav:hover { background: #efeff2; }
+.nav.prev { left: 0; } .nav.next { right: 0; }
+.nav svg { display: block; margin: auto; }
+.nav.next svg { transform: scaleX(-1); }
+#rlist { position: absolute; inset: 0; }
+
+/* receipt text */
+.rc { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; overflow: auto; scrollbar-width: none; padding: 48px max(56px, 6cqw) 4cqh; text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 0 8px #fff; }
+.rc .main, .rc .side, .rc .sm { font-weight: 500; }
+.rc[hidden] { display: none; }
+.rc h3 { margin: 0 0 6px; font: 700 clamp(26px, 8cqw, 110px)/1 var(--type); letter-spacing: -.02em; }
+.rc .t2 { font-family: var(--pix); }
+.rc .t2, .rc .big { text-shadow: none; }
+.rc .big { color: var(--royal); filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #fff); }
+.rc .big span { color: inherit; }
+.rc .t2 { align-self: flex-start; letter-spacing: .02em; }
+.k0 { color: var(--royal); } .k1 { color: var(--bubblegum); } .k2 { color: var(--cyan); } .k3 { color: var(--indigo); } .k4 { color: var(--lime); }
+.rc .sm { margin: 0; font-size: 11px; }
+.rc .big { width: fit-content; margin: auto 0 auto auto; padding: 16px 0; text-align: right; font: 700 clamp(18px, 4.6cqw, 64px)/1.1 var(--type); }
+.rc .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 6cqw; align-items: end; }
+@container (max-width: 640px) { .rc .body { grid-template-columns: minmax(0, 1fr); } }
+.rc hr { margin: 7px 0; border: 0; border-top: 1px dashed var(--ink); }
+.rc .row { display: flex; justify-content: space-between; gap: 8px; }
+.rc .it { display: grid; grid-template-columns: 1fr auto auto; gap: 0 14px; }
+.rc .side { text-align: right; }
+.rc svg.bar { fill: currentColor; display: block; width: 100%; max-width: 260px; height: 44px; margin: 10px 0 4px auto; }
+.rc .num { font-weight: 500; letter-spacing: .04em; }
+
+/* pinned clues are circled by hand */
+.rc [data-clue] { position: relative; }
+.rc [data-clue].pinned { outline: 0; }
+.rc [data-clue].pinned::after { content: ""; position: absolute; inset: -10px -18px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cpath d='M166 17C132 3 54 2 25 19C-3 36 7 63 52 72C104 81 178 69 193 45C205 25 168 9 114 8C74 7 40 14 24 27' fill='none' stroke='%235dff7a' stroke-width='3' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.rc .big[data-clue].pinned::after { inset: -2px -24px; }
+
+/* phone screens */
+@media (max-width: 599px) and (max-aspect-ratio: 5/7) {
+  .rc h3 { margin-top: auto; }
+  .rc .big { flex: 0 1 180px; margin: 0 0 0 auto; align-content: center; }
+  .rc .body { margin-bottom: auto; }
+}
