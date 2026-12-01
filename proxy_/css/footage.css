@@ -4,7 +4,6 @@ body { display: flex; flex-direction: column; background: var(--pale); }
 .screen { container-type: inline-size; position: relative; flex: 1; min-height: 0; overflow: hidden; background: #000; color: var(--hud); }
 .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
 .screen video.on { visibility: visible; }
-@media (max-aspect-ratio: 1/1) { .screen video[src$="coffee.mp4"] { object-position: 70% 50%; } }
 .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, .18) 2px 3px), radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(0, 0, 0, .75)); }
 
 /* overlay text */

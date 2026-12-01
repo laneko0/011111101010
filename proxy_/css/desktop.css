@@ -715,12 +715,13 @@ body {
 .tux img {
   width: 100%;
   height: 100%;
+  object-fit: contain;
 }
 /* mouth tape and sound button */
 .tux .tape {
   position: absolute;
-  left: 47%;
-  top: 33%;
+  left: 48%;
+  top: 31%;
   width: 34%;
   aspect-ratio: 3.8;
   translate: -50% -50%;
@@ -771,7 +772,8 @@ body {
   font: max(10px, calc(13 * var(--p))) / 1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #000;
+  color: #fff;
+  mix-blend-mode: difference;
   background: none;
   border: 0;
   cursor: pointer;
@@ -856,6 +858,10 @@ body {
   width: 48px;
   height: 48px;
   image-rendering: pixelated;
+}
+
+#side {
+  display: contents;
 }
 
 /* messages window */
@@ -1448,6 +1454,7 @@ body {
   .icons
     :is([data-open="cam"], [data-open="cloud"], [data-open="shop"]) {
     position: fixed;
+    z-index: 9;
     right: calc(6px + 0.04 * (100vw - 12px));
     width: 36px;
     text-shadow:

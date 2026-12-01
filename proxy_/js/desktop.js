@@ -206,11 +206,25 @@ for (const id of ["cam", "case"])
       document.getElementById(id).classList.add("full"),
     );
 // each of the three icons sits level with one stat
-const upright = matchMedia("(max-aspect-ratio: 1/1)");
+const upright = matchMedia("(max-aspect-ratio: 1/1)"),
+  iconRow = document.getElementById("icons"),
+  rowIcons = [...iconRow.children],
+  sideIcons = ["cam", "cloud", "shop"].map((id) =>
+    iconRow.querySelector(`[data-open="${id}"]`),
+  );
+// outside the scrolling row, or Safari clips them
+function moveIcons() {
+  for (const icon of rowIcons)
+    document
+      .getElementById(
+        upright.matches && sideIcons.includes(icon) ? "side" : "icons",
+      )
+      .append(icon);
+  placeIcons();
+}
 function placeIcons() {
   const stats = document.querySelectorAll(".page .stat");
-  ["cam", "cloud", "shop"].forEach((id, k) => {
-    const icon = document.querySelector(`#icons [data-open="${id}"]`);
+  sideIcons.forEach((icon, k) => {
     icon.style.top = upright.matches
       ? stats[k].getBoundingClientRect().top + "px"
       : "";
@@ -222,8 +236,9 @@ new ResizeObserver(placeIcons).observe(
 addEventListener("resize", placeIcons);
 
 small.addEventListener("change", fitSmall);
+upright.addEventListener("change", moveIcons);
 fitSmall();
-placeIcons();
+moveIcons();
 
 // messages
 const CHATS = {
@@ -675,7 +690,7 @@ small.addEventListener("change", shareDock);
 shareDock();
 
 // window icons
-const icons = [...document.querySelectorAll("#icons [data-open]")],
+const icons = [...document.querySelectorAll(".icons [data-open]")],
   windowOf = (icon) => document.getElementById(icon.dataset.open);
 for (const icon of icons)
   windowOf(icon)

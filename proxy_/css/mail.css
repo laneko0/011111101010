@@ -50,7 +50,7 @@ i[data-icon] { display: inline-flex; }
 #mailbox { display: grid; grid-template-columns: minmax(220px, 36%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; overflow: hidden; background: #fff; border-radius: 16px; }
 #tools { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 9px 14px; color: #23264a; border-bottom: 1px solid var(--line); }
 #tools .box + i { margin-left: -14px; }
-#tools small { margin-left: auto; font-size: 11px; }
+#tools i.extra:nth-last-of-type(3) { margin-left: auto; }
 #list, #reader, #open { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 #list { border-right: 1px solid #d9dbf7; }
 
@@ -156,7 +156,7 @@ i[data-icon] { display: inline-flex; }
 #over button:hover { color: var(--deep); background: var(--green); }
 
 /* attached photos */
-.lost { position: relative; display: grid; place-items: center; width: min(100%, 360px); margin: 14px 0; aspect-ratio: 3 / 4; overflow: hidden; background: repeating-conic-gradient(#e8e4ff 0 25%, #fff 0 50%) 0 0 / 12px 12px; }
+.lost { position: relative; display: grid; place-items: center; width: min(100%, 360px); margin: 14px 0; aspect-ratio: 768 / 1376; overflow: hidden; background: repeating-conic-gradient(#e8e4ff 0 25%, #fff 0 50%) 0 0 / 12px 12px; }
 .lost img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* lawsuit newsletter */

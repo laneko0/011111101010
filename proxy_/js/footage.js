@@ -1,5 +1,5 @@
 // clips, played back to back as one video
-const CLIPS = ['video/coffee.mp4', 'video/cat2.mp4'];
+const CLIPS = ['video/coffee2.mp4', 'video/cat2.mp4'];
 
 const views = document.getElementById('views');
 const stamp = document.getElementById('stamp'), seek = document.getElementById('seek'), time = document.getElementById('time'), play = document.getElementById('play');

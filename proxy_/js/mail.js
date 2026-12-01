@@ -97,7 +97,6 @@ function row(m) {
 function show() {
   const top = rows.scrollTop;
   document.getElementById('count').textContent = MAILS.filter(m => m.unread).length || '';
-  document.getElementById('range').textContent = `1–${MAILS.length} of ${MAILS.length}`;
   document.getElementById('who').textContent = ACCOUNT;
   rows.replaceChildren(...MAILS.map(row));
   inbox.hidden = false;
