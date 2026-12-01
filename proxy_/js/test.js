@@ -16,8 +16,8 @@
 
   // panel
   document.head.insertAdjacentHTML('beforeend', `<style>
-    #test { position: fixed; z-index: 9500; right: 12px; top: calc(clamp(26px, 1.9vw, 44px) + 12px); width: 330px; max-width: calc(100vw - 24px); background: var(--pale); border: 1px solid var(--line); box-shadow: 0 18px 36px rgba(40, 60, 110, .35); font: 12px/1.4 var(--mono); }
-    #test header { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--deep); background: linear-gradient(#f7faff, #c9d9f0); border-bottom: 1px solid var(--line); }
+    #test { position: fixed; z-index: 7999; right: 12px; top: calc(clamp(26px, 1.9vw, 44px) + 12px); width: 330px; max-width: calc(100vw - 24px); background: var(--pale); border: 1px solid var(--line); box-shadow: 0 18px 36px rgba(40, 60, 110, .35); font: 12px/1.4 var(--mono); }
+    #test header { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--deep); background: linear-gradient(#f7faff, #c9d9f0); border-bottom: 1px solid var(--line); cursor: grab; touch-action: none; user-select: none; }
     #test button { font: inherit; color: var(--deep); background: #fff; border: 1px solid var(--line); cursor: pointer; }
     #test button:hover { color: #fff; background: var(--purple); }
     #test button:disabled { opacity: .5; cursor: progress; }
@@ -36,6 +36,23 @@
     <ol>${STEPS.map((s, i) => `<li><button type="button" data-step="${s.id}">${i + 1}. ${s.label}</button><button type="button" data-open="${s.open}">open</button></li>`).join('')}</ol>
     <p><span>Click a step to run everything up to it.</span><button type="button" id="test-reset">Reset</button></p>`;
   document.body.append(panel);
+
+  // dragging
+  const bar = panel.querySelector('header');
+  const place = (left, top) => {
+    const edge = document.querySelector('.topbar').offsetHeight;
+    panel.style.right = 'auto';
+    panel.style.left = Math.max(0, Math.min(left, innerWidth - panel.offsetWidth)) + 'px';
+    panel.style.top = Math.max(edge, Math.min(top, innerHeight - bar.offsetHeight)) + 'px';
+  };
+  bar.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    const r = panel.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    bar.setPointerCapture(e.pointerId);
+    bar.onpointermove = m => place(m.clientX - dx, m.clientY - dy);
+  });
+  bar.addEventListener('lostpointercapture', () => (bar.onpointermove = null));
+  addEventListener('resize', () => panel.style.left && place(parseFloat(panel.style.left), parseFloat(panel.style.top)));
 
   // jumping
   const buttons = [...panel.querySelectorAll('[data-step]')];

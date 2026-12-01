@@ -704,7 +704,7 @@ body {
 .tux {
   left: var(--tx);
   top: var(--ty);
-  z-index: 9;
+  z-index: 8000;
   width: calc(84 * var(--p));
   height: calc(84 * var(--p));
   padding: 0;
@@ -766,7 +766,7 @@ body {
 .mute {
   left: calc(var(--tx) + 84 * var(--p));
   top: min(var(--ty) + 58 * var(--p), 100vh - 2.2em);
-  z-index: 9;
+  z-index: 8000;
   padding: 0.4em 0.2em;
   font: max(10px, calc(13 * var(--p))) / 1 var(--mono);
   letter-spacing: 0.12em;
@@ -782,7 +782,7 @@ body {
 .msg {
   left: calc(var(--tx) + 39 * var(--p));
   top: calc(var(--ty) - 43 * var(--p));
-  z-index: 9;
+  z-index: 8000;
   width: calc(56 * var(--p));
   height: calc(54 * var(--p));
   padding: 0;
@@ -1379,21 +1379,27 @@ body {
   #case .paper {
     font-size: max(10px, calc(var(--g) * 0.032));
   }
-  /* opened windows fill the screen above the dock */
+  /* opened windows fill the screen over the dock */
   .win:not(#cam, #case),
   #cam.full,
   #case.full {
     left: 0 !important;
     top: var(--bar) !important;
     width: 100% !important;
-    height: var(--space) !important;
+    height: calc(var(--space) + var(--dock)) !important;
   }
   #cam.full {
-    --cw: min(100vw, var(--space) * 1.0145);
+    --cw: min(100vw, (var(--space) + var(--dock)) * 1.0145);
     left: calc((100vw - var(--cw)) / 2) !important;
-    top: calc(var(--bar) + (var(--space) - var(--cw) * 0.9857) / 2) !important;
+    top: calc(
+      var(--bar) + (var(--space) + var(--dock) - var(--cw) * 0.9857) / 2
+    ) !important;
     width: var(--cw) !important;
     height: calc(var(--cw) * 0.9857) !important;
+  }
+  /* room for the penguin */
+  .win:not(#cam, #case) {
+    padding-bottom: calc(127 * var(--p));
   }
   .win .pin,
   #session-ex,

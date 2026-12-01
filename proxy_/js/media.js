@@ -98,6 +98,7 @@ const ITEMS = [
     clue: "aona",
   },
 ];
+const SLOP = 12;
 const N = ITEMS.length,
   stage = document.getElementById("stage"),
   tag = document.getElementById("tag");
@@ -133,10 +134,10 @@ const rows = ITEMS.map((it, i) => {
   r.thumb.src = it.src;
   for (const e of [r.thumb, r.idx, r.ttl])
     e.onclick = () => {
-      if (moved < 6) target += wrap(i - target);
+      if (moved < SLOP) target += wrap(i - target);
     };
   r.pic.onclick = () => {
-    if (moved >= 6) return;
+    if (moved >= SLOP) return;
     if (Math.abs(wrap(i - target)) < 0.5) {
       selected.has(i) ? selected.delete(i) : selected.add(i);
       progress();
@@ -183,6 +184,7 @@ let pos = 0,
   target = 0,
   timer,
   drag = null,
+  from = 0,
   moved = 0,
   mx = -1,
   my = -1;
@@ -199,7 +201,7 @@ addEventListener(
   { passive: true }
 );
 addEventListener("pointerdown", (e) => {
-  drag = e.clientY;
+  drag = from = e.clientY;
   moved = 0;
 });
 addEventListener("pointerup", () => (drag = null));
@@ -207,7 +209,7 @@ addEventListener("pointermove", (e) => {
   mx = e.clientX;
   my = e.clientY;
   if (drag === null) return;
-  moved += Math.abs(e.clientY - drag);
+  moved = Math.max(moved, Math.abs(e.clientY - from));
   target -= (e.clientY - drag) / P;
   drag = e.clientY;
   settle();
